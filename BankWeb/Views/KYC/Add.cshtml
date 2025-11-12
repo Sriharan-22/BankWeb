@@ -1,0 +1,38 @@
+﻿@model BankWeb.Models.KYC
+
+<div class="container mt-4">
+    <h2 class="mb-4">Add KYC</h2>
+
+    @using (Html.BeginForm("Add", "KYC", FormMethod.Post, new { enctype = "multipart/form-data", @class = "card shadow-sm p-4" }))
+    {
+        <div class="mb-3">
+            <label class="form-label fw-bold">Account Number</label>
+            @Html.DropDownListFor(m => m.AccountNumber, (SelectList)ViewBag.Accounts, "-- Select Account --",
+                new { @class = "form-select", required = "required" })
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label fw-bold d-block">Verification Status</label>
+            <div class="form-check form-check-inline">
+                @Html.RadioButtonFor(m => m.VerificationStatus, "Approved", new { @class = "form-check-input", id = "statusApproved" })
+                <label class="form-check-label" for="statusApproved">Approved</label>
+            </div>
+            <div class="form-check form-check-inline">
+                @Html.RadioButtonFor(m => m.VerificationStatus, "Rejected", new { @class = "form-check-input", id = "statusRejected" })
+                <label class="form-check-label" for="statusRejected">Rejected</label>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label fw-bold">Aadhar File</label>
+            <input type="file" name="AadharFile" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label fw-bold">PAN File</label>
+            <input type="file" name="PANFile" class="form-control" />
+        </div>
+
+        <button type="submit" class="btn btn-primary mt-3">Save</button>
+    }
+</div>

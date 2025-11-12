@@ -1,0 +1,613 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="BankDBModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2008" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Accounts">
+          <Key>
+            <PropertyRef Name="AccountNumber" />
+          </Key>
+          <Property Name="CustomerId" Type="int" />
+          <Property Name="AccountType" Type="nvarchar" MaxLength="50" />
+          <Property Name="BranchId" Type="int" />
+          <Property Name="OpeningBalance" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="CreatedDate" Type="datetime" />
+          <Property Name="CorporateId" Type="int" />
+          <Property Name="AccountNumber" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+        </EntityType>
+        <EntityType Name="BranchMasters">
+          <Key>
+            <PropertyRef Name="BranchId" />
+          </Key>
+          <Property Name="BranchId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="BranchName" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="IFSC" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="Location" Type="nvarchar" MaxLength="150" />
+          <Property Name="CorporateId" Type="int" />
+        </EntityType>
+        <EntityType Name="CorporateMasters">
+          <Key>
+            <PropertyRef Name="CorporateId" />
+          </Key>
+          <Property Name="CorporateId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CorporateName" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Email" Type="nvarchar" MaxLength="100" />
+          <Property Name="Address" Type="nvarchar" MaxLength="250" />
+        </EntityType>
+        <EntityType Name="Customers">
+          <Key>
+            <PropertyRef Name="CustomerId" />
+          </Key>
+          <Property Name="CustomerId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Phone" Type="nvarchar" MaxLength="15" />
+          <Property Name="Email" Type="nvarchar" MaxLength="100" />
+          <Property Name="Address" Type="nvarchar" MaxLength="250" />
+          <Property Name="Aadhar" Type="nvarchar" MaxLength="20" />
+          <Property Name="PAN" Type="nvarchar" MaxLength="20" />
+          <Property Name="DOB" Type="datetime" />
+          <Property Name="CorporateId" Type="int" />
+          <Property Name="BranchId" Type="int" />
+        </EntityType>
+        <EntityType Name="KYCs">
+          <Key>
+            <PropertyRef Name="KYCId" />
+          </Key>
+          <Property Name="KYCId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CustomerId" Type="int" />
+          <Property Name="PANFile" Type="nvarchar" MaxLength="200" />
+          <Property Name="AadharFile" Type="nvarchar" MaxLength="200" />
+          <Property Name="VerificationStatus" Type="nvarchar" MaxLength="50" />
+          <Property Name="VerifiedDate" Type="datetime" />
+          <Property Name="AccountNumber" Type="bigint" />
+        </EntityType>
+        <EntityType Name="Transactions">
+          <Key>
+            <PropertyRef Name="TransactionId" />
+          </Key>
+          <Property Name="TransactionId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="AccountNumber" Type="bigint" />
+          <Property Name="TransactionType" Type="nvarchar" MaxLength="10" />
+          <Property Name="Amount" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="TransactionDate" Type="datetime" />
+          <Property Name="BalanceAfterTransaction" Type="decimal" Precision="18" Scale="2" />
+        </EntityType>
+        <Association Name="FK__Account__BranchI__0F975522">
+          <End Role="BranchMasters" Type="Self.BranchMasters" Multiplicity="0..1" />
+          <End Role="Accounts" Type="Self.Accounts" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BranchMasters">
+              <PropertyRef Name="BranchId" />
+            </Principal>
+            <Dependent Role="Accounts">
+              <PropertyRef Name="BranchId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Account__Corpora__21B6055D">
+          <End Role="CorporateMasters" Type="Self.CorporateMasters" Multiplicity="0..1" />
+          <End Role="Accounts" Type="Self.Accounts" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CorporateMasters">
+              <PropertyRef Name="CorporateId" />
+            </Principal>
+            <Dependent Role="Accounts">
+              <PropertyRef Name="CorporateId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Account__Custome__0EA330E9">
+          <End Role="Customers" Type="Self.Customers" Multiplicity="0..1" />
+          <End Role="Accounts" Type="Self.Accounts" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Customers">
+              <PropertyRef Name="CustomerId" />
+            </Principal>
+            <Dependent Role="Accounts">
+              <PropertyRef Name="CustomerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__BranchMas__Corpo__060DEAE8">
+          <End Role="CorporateMasters" Type="Self.CorporateMasters" Multiplicity="0..1" />
+          <End Role="BranchMasters" Type="Self.BranchMasters" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CorporateMasters">
+              <PropertyRef Name="CorporateId" />
+            </Principal>
+            <Dependent Role="BranchMasters">
+              <PropertyRef Name="CorporateId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Customer__Branch__1FCDBCEB">
+          <End Role="BranchMasters" Type="Self.BranchMasters" Multiplicity="0..1" />
+          <End Role="Customers" Type="Self.Customers" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BranchMasters">
+              <PropertyRef Name="BranchId" />
+            </Principal>
+            <Dependent Role="Customers">
+              <PropertyRef Name="BranchId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Customer__Corpor__1ED998B2">
+          <End Role="CorporateMasters" Type="Self.CorporateMasters" Multiplicity="0..1" />
+          <End Role="Customers" Type="Self.Customers" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CorporateMasters">
+              <PropertyRef Name="CorporateId" />
+            </Principal>
+            <Dependent Role="Customers">
+              <PropertyRef Name="CorporateId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__KYC__AccountNumb__30F848ED">
+          <End Role="Accounts" Type="Self.Accounts" Multiplicity="0..1" />
+          <End Role="KYCs" Type="Self.KYCs" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Accounts">
+              <PropertyRef Name="AccountNumber" />
+            </Principal>
+            <Dependent Role="KYCs">
+              <PropertyRef Name="AccountNumber" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__KYC__CustomerId__1B0907CE">
+          <End Role="Customers" Type="Self.Customers" Multiplicity="0..1" />
+          <End Role="KYCs" Type="Self.KYCs" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Customers">
+              <PropertyRef Name="CustomerId" />
+            </Principal>
+            <Dependent Role="KYCs">
+              <PropertyRef Name="CustomerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Transacti__Accou__2E1BDC42">
+          <End Role="Accounts" Type="Self.Accounts" Multiplicity="0..1" />
+          <End Role="Transactions" Type="Self.Transactions" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Accounts">
+              <PropertyRef Name="AccountNumber" />
+            </Principal>
+            <Dependent Role="Transactions">
+              <PropertyRef Name="AccountNumber" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="BankDBModelStoreContainer">
+          <EntitySet Name="Accounts" EntityType="Self.Accounts" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="BranchMasters" EntityType="Self.BranchMasters" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="CorporateMasters" EntityType="Self.CorporateMasters" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Customers" EntityType="Self.Customers" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="KYCs" EntityType="Self.KYCs" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Transactions" EntityType="Self.Transactions" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK__Account__BranchI__0F975522" Association="Self.FK__Account__BranchI__0F975522">
+            <End Role="BranchMasters" EntitySet="BranchMasters" />
+            <End Role="Accounts" EntitySet="Accounts" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Account__Corpora__21B6055D" Association="Self.FK__Account__Corpora__21B6055D">
+            <End Role="CorporateMasters" EntitySet="CorporateMasters" />
+            <End Role="Accounts" EntitySet="Accounts" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Account__Custome__0EA330E9" Association="Self.FK__Account__Custome__0EA330E9">
+            <End Role="Customers" EntitySet="Customers" />
+            <End Role="Accounts" EntitySet="Accounts" />
+          </AssociationSet>
+          <AssociationSet Name="FK__BranchMas__Corpo__060DEAE8" Association="Self.FK__BranchMas__Corpo__060DEAE8">
+            <End Role="CorporateMasters" EntitySet="CorporateMasters" />
+            <End Role="BranchMasters" EntitySet="BranchMasters" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Customer__Branch__1FCDBCEB" Association="Self.FK__Customer__Branch__1FCDBCEB">
+            <End Role="BranchMasters" EntitySet="BranchMasters" />
+            <End Role="Customers" EntitySet="Customers" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Customer__Corpor__1ED998B2" Association="Self.FK__Customer__Corpor__1ED998B2">
+            <End Role="CorporateMasters" EntitySet="CorporateMasters" />
+            <End Role="Customers" EntitySet="Customers" />
+          </AssociationSet>
+          <AssociationSet Name="FK__KYC__AccountNumb__30F848ED" Association="Self.FK__KYC__AccountNumb__30F848ED">
+            <End Role="Accounts" EntitySet="Accounts" />
+            <End Role="KYCs" EntitySet="KYCs" />
+          </AssociationSet>
+          <AssociationSet Name="FK__KYC__CustomerId__1B0907CE" Association="Self.FK__KYC__CustomerId__1B0907CE">
+            <End Role="Customers" EntitySet="Customers" />
+            <End Role="KYCs" EntitySet="KYCs" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Transacti__Accou__2E1BDC42" Association="Self.FK__Transacti__Accou__2E1BDC42">
+            <End Role="Accounts" EntitySet="Accounts" />
+            <End Role="Transactions" EntitySet="Transactions" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="BankDBModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="CorporateMaster">
+          <Key>
+            <PropertyRef Name="CorporateId" />
+          </Key>
+          <Property Name="CorporateId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CorporateName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Email" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Address" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="BranchMasters" Relationship="BankDBModel.FK__BranchMas__Corpo__060DEAE8" FromRole="CorporateMaster" ToRole="BranchMaster" />
+          <NavigationProperty Name="Customers" Relationship="BankDBModel.FK__Customer__Corpor__1ED998B2" FromRole="CorporateMaster" ToRole="Customer" />
+          <NavigationProperty Name="Accounts" Relationship="BankDBModel.FK__Account__Corpora__21B6055D" FromRole="CorporateMaster" ToRole="Account" />
+        </EntityType>
+        <EntityContainer Name="BankDBEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="CorporateMasters" EntityType="Self.CorporateMaster" />
+          <FunctionImport Name="sp_InsertCorporate">
+            <Parameter Name="CorporateName" Mode="In" Type="String" />
+            <Parameter Name="Email" Mode="In" Type="String" />
+            <Parameter Name="Address" Mode="In" Type="String" />
+          </FunctionImport>
+          <EntitySet Name="Accounts" EntityType="BankDBModel.Account" />
+          <EntitySet Name="BranchMasters" EntityType="BankDBModel.BranchMaster" />
+          <EntitySet Name="Customers" EntityType="BankDBModel.Customer" />
+          <EntitySet Name="KYCs" EntityType="BankDBModel.KYC" />
+          <AssociationSet Name="FK__Account__BranchI__0F975522" Association="BankDBModel.FK__Account__BranchI__0F975522">
+            <End Role="BranchMaster" EntitySet="BranchMasters" />
+            <End Role="Account" EntitySet="Accounts" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Account__Custome__0EA330E9" Association="BankDBModel.FK__Account__Custome__0EA330E9">
+            <End Role="Customer" EntitySet="Customers" />
+            <End Role="Account" EntitySet="Accounts" />
+          </AssociationSet>
+          <AssociationSet Name="FK__BranchMas__Corpo__060DEAE8" Association="BankDBModel.FK__BranchMas__Corpo__060DEAE8">
+            <End Role="CorporateMaster" EntitySet="CorporateMasters" />
+            <End Role="BranchMaster" EntitySet="BranchMasters" />
+          </AssociationSet>
+          <AssociationSet Name="FK__KYC__CustomerId__1B0907CE" Association="BankDBModel.FK__KYC__CustomerId__1B0907CE">
+            <End Role="Customer" EntitySet="Customers" />
+            <End Role="KYC" EntitySet="KYCs" />
+          </AssociationSet>
+          <FunctionImport Name="sp_InsertBranch">
+            <Parameter Name="BranchName" Mode="In" Type="String" />
+            <Parameter Name="IFSC" Mode="In" Type="String" />
+            <Parameter Name="Location" Mode="In" Type="String" />
+            <Parameter Name="CorporateId" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <AssociationSet Name="FK__Customer__Branch__1FCDBCEB" Association="BankDBModel.FK__Customer__Branch__1FCDBCEB">
+            <End Role="BranchMaster" EntitySet="BranchMasters" />
+            <End Role="Customer" EntitySet="Customers" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Customer__Corpor__1ED998B2" Association="BankDBModel.FK__Customer__Corpor__1ED998B2">
+            <End Role="CorporateMaster" EntitySet="CorporateMasters" />
+            <End Role="Customer" EntitySet="Customers" />
+          </AssociationSet>
+          <FunctionImport Name="sp_InsertCustomer">
+            <Parameter Name="Name" Mode="In" Type="String" />
+            <Parameter Name="Phone" Mode="In" Type="String" />
+            <Parameter Name="Email" Mode="In" Type="String" />
+            <Parameter Name="Address" Mode="In" Type="String" />
+            <Parameter Name="Aadhar" Mode="In" Type="String" />
+            <Parameter Name="PAN" Mode="In" Type="String" />
+            <Parameter Name="DOB" Mode="In" Type="DateTime" />
+            <Parameter Name="CorporateId" Mode="In" Type="Int32" />
+            <Parameter Name="BranchId" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <AssociationSet Name="FK__Account__Corpora__21B6055D" Association="BankDBModel.FK__Account__Corpora__21B6055D">
+            <End Role="CorporateMaster" EntitySet="CorporateMasters" />
+            <End Role="Account" EntitySet="Accounts" />
+          </AssociationSet>
+          <EntitySet Name="Transactions" EntityType="BankDBModel.Transaction" />
+          <AssociationSet Name="FK__Transacti__Accou__2E1BDC42" Association="BankDBModel.FK__Transacti__Accou__2E1BDC42">
+            <End Role="Account" EntitySet="Accounts" />
+            <End Role="Transaction1" EntitySet="Transactions" />
+          </AssociationSet>
+          <FunctionImport Name="sp_InsertAccount">
+            <Parameter Name="CustomerId" Mode="In" Type="Int32" />
+            <Parameter Name="AccountType" Mode="In" Type="String" />
+            <Parameter Name="BranchId" Mode="In" Type="Int32" />
+            <Parameter Name="OpeningBalance" Mode="In" Type="Decimal" />
+            <Parameter Name="CreatedDate" Mode="In" Type="DateTime" />
+            <Parameter Name="CorporateId" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <AssociationSet Name="FK__KYC__AccountNumb__30F848ED" Association="BankDBModel.FK__KYC__AccountNumb__30F848ED">
+            <End Role="Account" EntitySet="Accounts" />
+            <End Role="KYC" EntitySet="KYCs" />
+          </AssociationSet>
+          <FunctionImport Name="sp_InsertKYC">
+            <Parameter Name="CustomerId" Mode="In" Type="Int32" />
+            <Parameter Name="PANFile" Mode="In" Type="String" />
+            <Parameter Name="AadharFile" Mode="In" Type="String" />
+            <Parameter Name="VerificationStatus" Mode="In" Type="String" />
+            <Parameter Name="VerifiedDate" Mode="In" Type="DateTime" />
+            <Parameter Name="AccountNumber" Mode="In" Type="Int64" />
+          </FunctionImport>
+        </EntityContainer>
+        <EntityType Name="Account">
+          <Key>
+            <PropertyRef Name="AccountNumber" />
+          </Key>
+          <Property Name="AccountNumber" Type="Int64" Nullable="false" />
+          <Property Name="CustomerId" Type="Int32" />
+          <Property Name="AccountType" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="BranchId" Type="Int32" />
+          <Property Name="OpeningBalance" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="BranchMaster" Relationship="BankDBModel.FK__Account__BranchI__0F975522" FromRole="Account" ToRole="BranchMaster" />
+          <NavigationProperty Name="Customer" Relationship="BankDBModel.FK__Account__Custome__0EA330E9" FromRole="Account" ToRole="Customer" />
+          <Property Name="CorporateId" Type="Int32" />
+          <NavigationProperty Name="CorporateMaster" Relationship="BankDBModel.FK__Account__Corpora__21B6055D" FromRole="Account" ToRole="CorporateMaster" />
+          <NavigationProperty Name="Transactions" Relationship="BankDBModel.FK__Transacti__Accou__2E1BDC42" FromRole="Account" ToRole="Transaction1" />
+          <NavigationProperty Name="KYCs" Relationship="BankDBModel.FK__KYC__AccountNumb__30F848ED" FromRole="Account" ToRole="KYC" />
+        </EntityType>
+        <EntityType Name="BranchMaster">
+          <Key>
+            <PropertyRef Name="BranchId" />
+          </Key>
+          <Property Name="BranchId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="BranchName" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="IFSC" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="Location" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+          <Property Name="CorporateId" Type="Int32" />
+          <NavigationProperty Name="Accounts" Relationship="BankDBModel.FK__Account__BranchI__0F975522" FromRole="BranchMaster" ToRole="Account" />
+          <NavigationProperty Name="CorporateMaster" Relationship="BankDBModel.FK__BranchMas__Corpo__060DEAE8" FromRole="BranchMaster" ToRole="CorporateMaster" />
+          <NavigationProperty Name="Customers" Relationship="BankDBModel.FK__Customer__Branch__1FCDBCEB" FromRole="BranchMaster" ToRole="Customer" />
+        </EntityType>
+        <EntityType Name="Customer">
+          <Key>
+            <PropertyRef Name="CustomerId" />
+          </Key>
+          <Property Name="CustomerId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Phone" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
+          <Property Name="Email" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Address" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="Aadhar" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="PAN" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="DOB" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="Accounts" Relationship="BankDBModel.FK__Account__Custome__0EA330E9" FromRole="Customer" ToRole="Account" />
+          <NavigationProperty Name="KYCs" Relationship="BankDBModel.FK__KYC__CustomerId__1B0907CE" FromRole="Customer" ToRole="KYC" />
+          <Property Name="CorporateId" Type="Int32" />
+          <Property Name="BranchId" Type="Int32" />
+          <NavigationProperty Name="BranchMaster" Relationship="BankDBModel.FK__Customer__Branch__1FCDBCEB" FromRole="Customer" ToRole="BranchMaster" />
+          <NavigationProperty Name="CorporateMaster" Relationship="BankDBModel.FK__Customer__Corpor__1ED998B2" FromRole="Customer" ToRole="CorporateMaster" />
+        </EntityType>
+        <EntityType Name="KYC">
+          <Key>
+            <PropertyRef Name="KYCId" />
+          </Key>
+          <Property Name="KYCId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CustomerId" Type="Int32" />
+          <Property Name="PANFile" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="AadharFile" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="VerificationStatus" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="VerifiedDate" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="Customer" Relationship="BankDBModel.FK__KYC__CustomerId__1B0907CE" FromRole="KYC" ToRole="Customer" />
+          <Property Name="AccountNumber" Type="Int64" />
+          <NavigationProperty Name="Account" Relationship="BankDBModel.FK__KYC__AccountNumb__30F848ED" FromRole="KYC" ToRole="Account" />
+        </EntityType>
+        <Association Name="FK__Account__BranchI__0F975522">
+          <End Type="BankDBModel.BranchMaster" Role="BranchMaster" Multiplicity="0..1" />
+          <End Type="BankDBModel.Account" Role="Account" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BranchMaster">
+              <PropertyRef Name="BranchId" />
+            </Principal>
+            <Dependent Role="Account">
+              <PropertyRef Name="BranchId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Account__Custome__0EA330E9">
+          <End Type="BankDBModel.Customer" Role="Customer" Multiplicity="0..1" />
+          <End Type="BankDBModel.Account" Role="Account" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Customer">
+              <PropertyRef Name="CustomerId" />
+            </Principal>
+            <Dependent Role="Account">
+              <PropertyRef Name="CustomerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__BranchMas__Corpo__060DEAE8">
+          <End Type="BankDBModel.CorporateMaster" Role="CorporateMaster" Multiplicity="0..1" />
+          <End Type="BankDBModel.BranchMaster" Role="BranchMaster" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CorporateMaster">
+              <PropertyRef Name="CorporateId" />
+            </Principal>
+            <Dependent Role="BranchMaster">
+              <PropertyRef Name="CorporateId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__KYC__CustomerId__1B0907CE">
+          <End Type="BankDBModel.Customer" Role="Customer" Multiplicity="0..1" />
+          <End Type="BankDBModel.KYC" Role="KYC" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Customer">
+              <PropertyRef Name="CustomerId" />
+            </Principal>
+            <Dependent Role="KYC">
+              <PropertyRef Name="CustomerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Customer__Branch__1FCDBCEB">
+          <End Type="BankDBModel.BranchMaster" Role="BranchMaster" Multiplicity="0..1" />
+          <End Type="BankDBModel.Customer" Role="Customer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BranchMaster">
+              <PropertyRef Name="BranchId" />
+            </Principal>
+            <Dependent Role="Customer">
+              <PropertyRef Name="BranchId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Customer__Corpor__1ED998B2">
+          <End Type="BankDBModel.CorporateMaster" Role="CorporateMaster" Multiplicity="0..1" />
+          <End Type="BankDBModel.Customer" Role="Customer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CorporateMaster">
+              <PropertyRef Name="CorporateId" />
+            </Principal>
+            <Dependent Role="Customer">
+              <PropertyRef Name="CorporateId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Account__Corpora__21B6055D">
+          <End Type="BankDBModel.CorporateMaster" Role="CorporateMaster" Multiplicity="0..1" />
+          <End Type="BankDBModel.Account" Role="Account" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CorporateMaster">
+              <PropertyRef Name="CorporateId" />
+            </Principal>
+            <Dependent Role="Account">
+              <PropertyRef Name="CorporateId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="Transaction">
+          <Key>
+            <PropertyRef Name="TransactionId" />
+          </Key>
+          <Property Name="TransactionId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="AccountNumber" Type="Int64" />
+          <Property Name="TransactionType" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="Amount" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="TransactionDate" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="Account" Relationship="BankDBModel.FK__Transacti__Accou__2E1BDC42" FromRole="Transaction1" ToRole="Account" />
+          <Property Name="BalanceAfterTransaction" Type="Decimal" Precision="18" Scale="2" />
+        </EntityType>
+        <Association Name="FK__Transacti__Accou__2E1BDC42">
+          <End Type="BankDBModel.Account" Role="Account" Multiplicity="0..1" />
+          <End Type="BankDBModel.Transaction" Role="Transaction1" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Account">
+              <PropertyRef Name="AccountNumber" />
+            </Principal>
+            <Dependent Role="Transaction1">
+              <PropertyRef Name="AccountNumber" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__KYC__AccountNumb__30F848ED">
+          <End Type="BankDBModel.Account" Role="Account" Multiplicity="0..1" />
+          <End Type="BankDBModel.KYC" Role="KYC" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Account">
+              <PropertyRef Name="AccountNumber" />
+            </Principal>
+            <Dependent Role="KYC">
+              <PropertyRef Name="AccountNumber" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+    <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="BankDBModelStoreContainer" CdmEntityContainer="BankDBEntities">
+    <EntitySetMapping Name="CorporateMasters">
+      <EntityTypeMapping TypeName="IsTypeOf(BankDBModel.CorporateMaster)">
+        <MappingFragment StoreEntitySet="CorporateMasters">
+          <ScalarProperty Name="CorporateId" ColumnName="CorporateId" />
+          <ScalarProperty Name="CorporateName" ColumnName="CorporateName" />
+          <ScalarProperty Name="Email" ColumnName="Email" />
+          <ScalarProperty Name="Address" ColumnName="Address" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Accounts">
+      <EntityTypeMapping TypeName="IsTypeOf(BankDBModel.Account)">
+        <MappingFragment StoreEntitySet="Accounts">
+          <ScalarProperty Name="AccountNumber" ColumnName="AccountNumber" />
+          <ScalarProperty Name="CustomerId" ColumnName="CustomerId" />
+          <ScalarProperty Name="AccountType" ColumnName="AccountType" />
+          <ScalarProperty Name="BranchId" ColumnName="BranchId" />
+          <ScalarProperty Name="OpeningBalance" ColumnName="OpeningBalance" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="CorporateId" ColumnName="CorporateId" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="BranchMasters">
+      <EntityTypeMapping TypeName="IsTypeOf(BankDBModel.BranchMaster)">
+        <MappingFragment StoreEntitySet="BranchMasters">
+          <ScalarProperty Name="BranchId" ColumnName="BranchId" />
+          <ScalarProperty Name="BranchName" ColumnName="BranchName" />
+          <ScalarProperty Name="IFSC" ColumnName="IFSC" />
+          <ScalarProperty Name="Location" ColumnName="Location" />
+          <ScalarProperty Name="CorporateId" ColumnName="CorporateId" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Customers">
+      <EntityTypeMapping TypeName="IsTypeOf(BankDBModel.Customer)">
+        <MappingFragment StoreEntitySet="Customers">
+          <ScalarProperty Name="CustomerId" ColumnName="CustomerId" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Phone" ColumnName="Phone" />
+          <ScalarProperty Name="Email" ColumnName="Email" />
+          <ScalarProperty Name="Address" ColumnName="Address" />
+          <ScalarProperty Name="Aadhar" ColumnName="Aadhar" />
+          <ScalarProperty Name="PAN" ColumnName="PAN" />
+          <ScalarProperty Name="DOB" ColumnName="DOB" />
+          <ScalarProperty Name="CorporateId" ColumnName="CorporateId" />
+          <ScalarProperty Name="BranchId" ColumnName="BranchId" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="KYCs">
+      <EntityTypeMapping TypeName="IsTypeOf(BankDBModel.KYC)">
+        <MappingFragment StoreEntitySet="KYCs">
+          <ScalarProperty Name="KYCId" ColumnName="KYCId" />
+          <ScalarProperty Name="CustomerId" ColumnName="CustomerId" />
+          <ScalarProperty Name="PANFile" ColumnName="PANFile" />
+          <ScalarProperty Name="AadharFile" ColumnName="AadharFile" />
+          <ScalarProperty Name="VerificationStatus" ColumnName="VerificationStatus" />
+          <ScalarProperty Name="VerifiedDate" ColumnName="VerifiedDate" />
+          <ScalarProperty Name="AccountNumber" ColumnName="AccountNumber" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Transactions">
+      <EntityTypeMapping TypeName="IsTypeOf(BankDBModel.Transaction)">
+        <MappingFragment StoreEntitySet="Transactions">
+          <ScalarProperty Name="TransactionId" ColumnName="TransactionId" />
+          <ScalarProperty Name="AccountNumber" ColumnName="AccountNumber" />
+          <ScalarProperty Name="TransactionType" ColumnName="TransactionType" />
+          <ScalarProperty Name="Amount" ColumnName="Amount" />
+          <ScalarProperty Name="TransactionDate" ColumnName="TransactionDate" />
+          <ScalarProperty Name="BalanceAfterTransaction" ColumnName="BalanceAfterTransaction" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+  </EntityContainerMapping>
+</Mapping></edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="True" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

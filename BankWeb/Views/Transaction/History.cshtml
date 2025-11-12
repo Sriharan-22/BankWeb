@@ -1,0 +1,76 @@
+﻿@model IEnumerable<BankWeb.Models.Transaction>
+@{
+    ViewBag.Title = "Transaction History";
+}
+
+<div class="container mt-4">
+    <h2 class="text-primary mb-4">Transaction History</h2>
+
+    <!-- Navigation Tabs -->
+    <ul class="nav nav-tabs mb-4">
+        <li class="nav-item">
+            <a class="nav-link" href="@Url.Action("Deposit", "Transaction", new { accountNumber = Request["accountNumber"] })">Deposit</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="@Url.Action("Withdraw", "Transaction", new { accountNumber = Request["accountNumber"] })">Withdraw</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link active">History</a>
+        </li>
+    </ul>
+
+    <!-- Account Dropdown & Balance -->
+    <div class="row mb-3">
+        <div class="col-md-6">
+            @using (Html.BeginForm("History", "Transaction", FormMethod.Get))
+            {
+                <label class="form-label fw-bold">Select Account</label>
+                @Html.DropDownList("accountNumber", (SelectList)ViewBag.Accounts, "-- Select Account --",
+                    new { @class = "form-select", onchange = "this.form.submit();" })
+            }
+        </div>
+        <div class="col-md-6 d-flex align-items-end">
+            @if (ViewBag.CurrentBalance != null)
+            {
+                <div class="alert alert-info w-100 text-center fw-bold">
+                    Current Balance: ₹@ViewBag.CurrentBalance
+                </div>
+            }
+        </div>
+    </div>
+
+       @if (Model != null && Model.Any())
+    {
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Transactions List</h5>
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Type</th>
+                            <th>Amount</th>
+                            <th>Balance After</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var t in Model)
+                        {
+                            <tr>
+                                <td>@(t.TransactionDate.HasValue ? t.TransactionDate.Value.ToString("dd/MM/yyyy HH:mm") : "")</td>
+                                <td>@t.TransactionType</td>
+                                <td>₹@t.Amount</td>
+                                <td>₹@t.BalanceAfterTransaction</td>
+                            </tr>
+                        }
+                    </tbody>
+
+                </table>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-warning">No transactions found.</div>
+    }
+</div>

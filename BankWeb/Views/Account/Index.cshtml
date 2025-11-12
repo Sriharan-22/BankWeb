@@ -1,0 +1,100 @@
+﻿@model IEnumerable<BankWeb.Models.Account>
+
+<div class="container mt-4">
+    <h2 class="mb-4">Account Management</h2>
+
+    <!-- Filter Section -->
+    @using (Html.BeginForm("Index", "Account", FormMethod.Get, new { @class = "row g-3 mb-4" }))
+    {
+        <div class="col-md-4">
+            <label class="form-label fw-bold">Corporate Name</label>
+            @Html.DropDownList("corporateId", (SelectList)ViewBag.Corporates, "-- Select Corporate --",
+                new { @class = "form-select", onchange = "this.form.submit()" })
+        </div>
+        <div class="col-md-4">
+            <label class="form-label fw-bold">Branch Name</label>
+            @Html.DropDownList("branchId", (SelectList)ViewBag.Branches, "-- Select Branch --",
+                new { @class = "form-select", onchange = "this.form.submit()" })
+        </div>
+    }
+
+    <!-- Create Account Form -->
+    <div class="card shadow-sm p-4 mb-4">
+        <h4 class="mb-3">Create New Account</h4>
+        @using (Html.BeginForm("Add", "Account", FormMethod.Post))
+        {
+            @Html.Hidden("CorporateId", Request["corporateId"])
+            @Html.Hidden("BranchId", Request["branchId"])
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">Customer Name</label>
+                @Html.DropDownList("CustomerId", (SelectList)ViewBag.Customers, "-- Select Customer --",
+                    new { @class = "form-select", required = "required" })
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">Account Type</label>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="AccountType" value="saving" id="saving" />
+                    <label class="form-check-label" for="saving">Saving</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="AccountType" value="current" id="current" />
+                    <label class="form-check-label" for="current">Current</label>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">Opening Balance</label>
+                @Html.TextBox("OpeningBalance", null,
+                    new { @class = "form-control", type = "number", step = "0.01", required = "required" })
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">Created Date</label>
+                <input class="form-control" type="datetime-local" name="CreatedDate" />
+            </div>
+
+            <button type="submit" class="btn btn-success mt-2">Create Account</button>
+        }
+    </div>
+
+    <!-- Existing Accounts Table -->
+    <h4 class="mb-3">Existing Accounts</h4>
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>Account Number</th>
+                    <th>Customer Name</th>
+                    <th>Branch Name</th>
+                    <th>Account Type</th>
+                    <th>Opening Balance</th>
+                    <th>Created Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.AccountNumber</td>
+                            <td>@(item.Customer !=null ?item.Customer.Name : "N/A")</td>
+                            <td>@(item.BranchMaster !=null ?item.BranchMaster.BranchName : "N/A")</td>
+                            <td>@item.AccountType</td>
+                            <td>₹@item.OpeningBalance</td>
+                            <td>@item.CreatedDate</td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="6" class="text-center text-muted">No accounts found.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

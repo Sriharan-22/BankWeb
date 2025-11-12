@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="c114d1c6ecf64cbab63d4a09b43d9863" Name="Diagram1">
+        <EntityTypeShape EntityType="BankDBModel.CorporateMaster" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BankDBModel.Account" Width="1.5" PointX="5.375" PointY="3.625" />
+        <EntityTypeShape EntityType="BankDBModel.BranchMaster" Width="1.5" PointX="3" PointY="1.875" />
+        <EntityTypeShape EntityType="BankDBModel.Customer" Width="1.5" PointX="3.125" PointY="5.125" />
+        <EntityTypeShape EntityType="BankDBModel.KYC" Width="1.5" PointX="5.625" PointY="8.25" />
+        <AssociationConnector Association="BankDBModel.FK__Account__BranchI__0F975522" ManuallyRouted="false" >
+          <ConnectorPoint PointX="5.8823542592652176" PointY="3.73645673828125" />
+          <ConnectorPoint PointX="5.8823542592652176" PointY="4.625" />
+        </AssociationConnector>
+        <AssociationConnector Association="BankDBModel.FK__Account__Custome__0EA330E9" ManuallyRouted="false" >
+          <ConnectorPoint PointX="5.1225" PointY="4.858270733173077" />
+          <ConnectorPoint PointX="5.3775" PointY="4.858270733173077" />
+          <ConnectorPoint PointX="5.3775" PointY="4.952020733173077" />
+          <ConnectorPoint PointX="5.625" PointY="4.952020733173077" />
+        </AssociationConnector>
+        <AssociationConnector Association="BankDBModel.FK__BranchMas__Corpo__060DEAE8" ManuallyRouted="true" >
+          <ConnectorPoint PointX="2.25" PointY="2.4949446614583337" />
+          <ConnectorPoint PointX="3" PointY="2.4949446614583337" />
+        </AssociationConnector>
+        <AssociationConnector Association="BankDBModel.FK__KYC__CustomerId__1B0907CE" />
+        <AssociationConnector Association="BankDBModel.FK__Customer__Branch__1FCDBCEB" />
+        <AssociationConnector Association="BankDBModel.FK__Customer__Corpor__1ED998B2" />
+        <AssociationConnector Association="BankDBModel.FK__Account__Corpora__21B6055D" />
+        <EntityTypeShape EntityType="BankDBModel.Transaction" Width="1.5" PointX="7.625" PointY="1.25" />
+        <AssociationConnector Association="BankDBModel.FK__Transacti__Accou__2E1BDC42" />
+        <AssociationConnector Association="BankDBModel.FK__KYC__AccountNumb__30F848ED" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

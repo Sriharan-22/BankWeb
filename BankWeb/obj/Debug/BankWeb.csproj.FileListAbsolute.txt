@@ -1,0 +1,84 @@
+c:\users\user\documents\visual studio 2013\Projects\BankWeb\BankWeb\bin\BankWeb.dll.config
+c:\users\user\documents\visual studio 2013\Projects\BankWeb\BankWeb\bin\BankWeb.dll
+c:\users\user\documents\visual studio 2013\Projects\BankWeb\BankWeb\bin\BankWeb.pdb
+c:\users\user\documents\visual studio 2013\Projects\BankWeb\BankWeb\bin\Antlr3.Runtime.dll
+c:\users\user\documents\visual studio 2013\Projects\BankWeb\BankWeb\bin\EntityFramework.dll
+c:\users\user\documents\visual studio 2013\Projects\BankWeb\BankWeb\bin\Microsoft.Web.Infrastructure.dll
+c:\users\user\documents\visual studio 2013\Projects\BankWeb\BankWeb\bin\Newtonsoft.Json.dll
+c:\users\user\documents\visual studio 2013\Projects\BankWeb\BankWeb\bin\System.Web.Helpers.dll
+c:\users\user\documents\visual studio 2013\Projects\BankWeb\BankWeb\bin\System.Web.Mvc.dll
+c:\users\user\documents\visual studio 2013\Projects\BankWeb\BankWeb\bin\System.Web.Optimization.dll
+c:\users\user\documents\visual studio 2013\Projects\BankWeb\BankWeb\bin\System.Web.Razor.dll
+c:\users\user\documents\visual studio 2013\Projects\BankWeb\BankWeb\bin\System.Web.WebPages.Deployment.dll
+c:\users\user\documents\visual studio 2013\Projects\BankWeb\BankWeb\bin\System.Web.WebPages.dll
+c:\users\user\documents\visual studio 2013\Projects\BankWeb\BankWeb\bin\System.Web.WebPages.Razor.dll
+c:\users\user\documents\visual studio 2013\Projects\BankWeb\BankWeb\bin\WebGrease.dll
+c:\users\user\documents\visual studio 2013\Projects\BankWeb\BankWeb\bin\EntityFramework.xml
+c:\users\user\documents\visual studio 2013\Projects\BankWeb\BankWeb\bin\System.Web.Helpers.xml
+c:\users\user\documents\visual studio 2013\Projects\BankWeb\BankWeb\bin\System.Web.Mvc.xml
+c:\users\user\documents\visual studio 2013\Projects\BankWeb\BankWeb\bin\System.Web.Optimization.xml
+c:\users\user\documents\visual studio 2013\Projects\BankWeb\BankWeb\bin\System.Web.Razor.xml
+c:\users\user\documents\visual studio 2013\Projects\BankWeb\BankWeb\bin\System.Web.WebPages.xml
+c:\users\user\documents\visual studio 2013\Projects\BankWeb\BankWeb\bin\System.Web.WebPages.Deployment.xml
+c:\users\user\documents\visual studio 2013\Projects\BankWeb\BankWeb\bin\System.Web.WebPages.Razor.xml
+c:\users\user\documents\visual studio 2013\Projects\BankWeb\BankWeb\bin\Newtonsoft.Json.xml
+c:\users\user\documents\visual studio 2013\Projects\BankWeb\BankWeb\bin\Antlr3.Runtime.pdb
+c:\users\user\documents\visual studio 2013\Projects\BankWeb\BankWeb\obj\Debug\BankWeb.csprojResolveAssemblyReference.cache
+c:\users\user\documents\visual studio 2013\Projects\BankWeb\BankWeb\obj\Debug\BankWeb.dll
+c:\users\user\documents\visual studio 2013\Projects\BankWeb\BankWeb\obj\Debug\BankWeb.pdb
+F:\Haran\BankWeb\BankWeb\bin\BankWeb.dll.config
+F:\Haran\BankWeb\BankWeb\bin\BankWeb.dll
+F:\Haran\BankWeb\BankWeb\bin\BankWeb.pdb
+F:\Haran\BankWeb\BankWeb\bin\Antlr3.Runtime.dll
+F:\Haran\BankWeb\BankWeb\bin\EntityFramework.dll
+F:\Haran\BankWeb\BankWeb\bin\Microsoft.Web.Infrastructure.dll
+F:\Haran\BankWeb\BankWeb\bin\Newtonsoft.Json.dll
+F:\Haran\BankWeb\BankWeb\bin\System.Web.Helpers.dll
+F:\Haran\BankWeb\BankWeb\bin\System.Web.Mvc.dll
+F:\Haran\BankWeb\BankWeb\bin\System.Web.Optimization.dll
+F:\Haran\BankWeb\BankWeb\bin\System.Web.Razor.dll
+F:\Haran\BankWeb\BankWeb\bin\System.Web.WebPages.Deployment.dll
+F:\Haran\BankWeb\BankWeb\bin\System.Web.WebPages.dll
+F:\Haran\BankWeb\BankWeb\bin\System.Web.WebPages.Razor.dll
+F:\Haran\BankWeb\BankWeb\bin\WebGrease.dll
+F:\Haran\BankWeb\BankWeb\bin\EntityFramework.xml
+F:\Haran\BankWeb\BankWeb\bin\System.Web.Helpers.xml
+F:\Haran\BankWeb\BankWeb\bin\System.Web.Mvc.xml
+F:\Haran\BankWeb\BankWeb\bin\System.Web.Optimization.xml
+F:\Haran\BankWeb\BankWeb\bin\System.Web.Razor.xml
+F:\Haran\BankWeb\BankWeb\bin\System.Web.WebPages.xml
+F:\Haran\BankWeb\BankWeb\bin\System.Web.WebPages.Deployment.xml
+F:\Haran\BankWeb\BankWeb\bin\System.Web.WebPages.Razor.xml
+F:\Haran\BankWeb\BankWeb\bin\Newtonsoft.Json.xml
+F:\Haran\BankWeb\BankWeb\bin\Antlr3.Runtime.pdb
+F:\Haran\BankWeb\BankWeb\obj\Debug\BankWeb.dll
+F:\Haran\BankWeb\BankWeb\obj\Debug\BankWeb.pdb
+F:\Haran\BankWeb\BankWeb\obj\Debug\BankWeb.csprojResolveAssemblyReference.cache
+E:\BankWeb\BankWeb\bin\BankWeb.dll.config
+E:\BankWeb\BankWeb\bin\BankWeb.dll
+E:\BankWeb\BankWeb\bin\BankWeb.pdb
+E:\BankWeb\BankWeb\bin\Antlr3.Runtime.dll
+E:\BankWeb\BankWeb\bin\EntityFramework.dll
+E:\BankWeb\BankWeb\bin\Microsoft.Web.Infrastructure.dll
+E:\BankWeb\BankWeb\bin\Newtonsoft.Json.dll
+E:\BankWeb\BankWeb\bin\System.Web.Helpers.dll
+E:\BankWeb\BankWeb\bin\System.Web.Mvc.dll
+E:\BankWeb\BankWeb\bin\System.Web.Optimization.dll
+E:\BankWeb\BankWeb\bin\System.Web.Razor.dll
+E:\BankWeb\BankWeb\bin\System.Web.WebPages.Deployment.dll
+E:\BankWeb\BankWeb\bin\System.Web.WebPages.dll
+E:\BankWeb\BankWeb\bin\System.Web.WebPages.Razor.dll
+E:\BankWeb\BankWeb\bin\WebGrease.dll
+E:\BankWeb\BankWeb\bin\EntityFramework.xml
+E:\BankWeb\BankWeb\bin\System.Web.Helpers.xml
+E:\BankWeb\BankWeb\bin\System.Web.Mvc.xml
+E:\BankWeb\BankWeb\bin\System.Web.Optimization.xml
+E:\BankWeb\BankWeb\bin\System.Web.Razor.xml
+E:\BankWeb\BankWeb\bin\System.Web.WebPages.xml
+E:\BankWeb\BankWeb\bin\System.Web.WebPages.Deployment.xml
+E:\BankWeb\BankWeb\bin\System.Web.WebPages.Razor.xml
+E:\BankWeb\BankWeb\bin\Newtonsoft.Json.xml
+E:\BankWeb\BankWeb\bin\Antlr3.Runtime.pdb
+E:\BankWeb\BankWeb\obj\Debug\BankWeb.csprojResolveAssemblyReference.cache
+E:\BankWeb\BankWeb\obj\Debug\BankWeb.dll
+E:\BankWeb\BankWeb\obj\Debug\BankWeb.pdb
